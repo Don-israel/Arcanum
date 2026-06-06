@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcanum Secure Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-200 min-h-screen flex items-center justify-center">
+    <div class="max-w-md w-full px-6">
+        <button onclick="window.location.href='index.html'"
+            class="mb-8 text-zinc-400 hover:text-white flex items-center gap-2 text-sm">
+            ← Back to Arcanum Logistics
+        </button>
+
+        <div class="bg-zinc-900 border border-zinc-700 rounded-3xl p-10">
+            <div class="flex justify-center mb-8">
+                <div
+                    class="w-16 h-16 bg-amber-500 rounded-2xl flex items-center justify-center text-zinc-950 text-4xl font-bold">
+                    A</div>
+            </div>
+
+            <h1 class="heading-font text-4xl font-bold text-center mb-2">Secure Portal</h1>
+            <p class="text-center text-zinc-400 mb-10">Authorized Access Only</p>
+
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-zinc-400 mb-2">Codename</label>
+                    <input type="text" id="codename"
+                        class="w-full bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded-2xl px-5 py-4 outline-none text-lg"
+                        placeholder="Enter codename" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-zinc-400 mb-2">Passphrase</label>
+                    <div class="relative">
+                        <input type="password" id="passphrase"
+                            class="w-full bg-zinc-800 border border-zinc-700 focus:border-amber-500 rounded-2xl px-5 py-4 outline-none text-lg"
+                            placeholder="Enter passphrase" required>
+                        <button type="button" id="togglePass"
+                            class="absolute right-5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200">👁️</button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold py-4 rounded-2xl text-lg transition">
+                    Authenticate
+                </button>
+            </form>
+
+            <div id="error" class="hidden mt-4 text-red-400 text-center text-sm"></div>
+        </div>
+    </div>
+
+    <script>
+        const users = {
+            "don_ricchy": { password: "Arcanum", role: "director" },
+            "tkb": { password: "Agent2026", role: "agent" },
+            "dave": { password: "Agent2026", role: "agent" }
+        };
+
+        document.getElementById('togglePass').addEventListener('click', function () {
+            const pass = document.getElementById('passphrase');
+            this.textContent = pass.type === "password" ? "🙈" : "👁️";
+            pass.type = pass.type === "password" ? "text" : "password";
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const codename = document.getElementById('codename').value.trim().toLowerCase();
+            const passphrase = document.getElementById('passphrase').value.trim();
+            const errorDiv = document.getElementById('error');
+
+            const user = users[codename];
+            if (!user || user.password !== passphrase) {
+                errorDiv.textContent = "Invalid codename or passphrase.";
+                errorDiv.classList.remove('hidden');
+                return;
+            }
+
+            if (user.role === "director") {
+                window.location.href = "director.html";
+            } else {
+                localStorage.setItem('agentName', codename);
+                window.location.href = "agent.html";
+            }
+        });
+    </script>
+</body>
+
+</html>

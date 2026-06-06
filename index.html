@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcanum Logistics | Global Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-200">
+    <!-- Navbar -->
+    <nav class="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center text-zinc-950 font-bold text-xl">
+                    A</div>
+                <div>
+                    <span class="heading-font text-2xl font-bold tracking-tight">ARCANUM</span>
+                    <span class="text-xs text-zinc-500 block -mt-1">LOGISTICS</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#" class="hover:text-amber-400 transition">Services</a>
+                <a href="#" class="hover:text-amber-400 transition">Solutions</a>
+                <a href="#" class="hover:text-amber-400 transition">About</a>
+                <a href="#" class="hover:text-amber-400 transition">Global Network</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="window.location.href='login.html'"
+                    class="px-6 py-2.5 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-full text-sm font-medium transition">
+                    Client Login
+                </button>
+                <button
+                    class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-zinc-950 rounded-full text-sm font-semibold transition">
+                    Get Quote
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen pt-24 flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(at_center,#451a03_0%,transparent_70%)]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <div
+                    class="inline-flex items-center gap-2 bg-zinc-900 border border-amber-900 text-amber-400 text-xs px-4 py-2 rounded-full mb-6">
+                    <div class="w-2 h-2 bg-amber-400 rounded-full animate-pulse"></div>
+                    ESTABLISHED 2017 • GLOBAL OPERATIONS
+                </div>
+
+                <h1 class="heading-font text-7xl md:text-8xl font-bold leading-none tracking-tighter mb-6">
+                    PRECISION.<br>DISCRETION.<br>EXECUTION.
+                </h1>
+
+                <p class="text-xl text-zinc-400 max-w-lg mb-10">
+                    International logistics and strategic consulting for high-stakes operations worldwide.
+                </p>
+
+                <div class="flex gap-4">
+                    <button onclick="window.location.href='login.html'"
+                        class="px-8 py-4 bg-white text-zinc-950 font-semibold rounded-xl hover:bg-amber-400 transition text-lg">
+                        Enter Secure Portal
+                    </button>
+                    <button
+                        class="px-8 py-4 border border-zinc-700 hover:border-zinc-400 font-medium rounded-xl transition">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle background elements -->
+        <div class="absolute bottom-12 right-12 text-[180px] font-black text-amber-900/10 heading-font select-none">A
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="py-24 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-semibold mb-3">Strategic Capabilities</h2>
+                <p class="text-zinc-400 max-w-md mx-auto">Delivering excellence across complex international
+                    environments</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 hover:border-amber-900 transition group">
+                    <div class="text-amber-400 mb-6 text-4xl">🌐</div>
+                    <h3 class="text-2xl font-semibold mb-3">Global Supply Chain</h3>
+                    <p class="text-zinc-400">Optimized logistics networks across 47 countries with unmatched
+                        reliability.</p>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 hover:border-amber-900 transition group">
+                    <div class="text-amber-400 mb-6 text-4xl">🛡️</div>
+                    <h3 class="text-2xl font-semibold mb-3">Risk Management</h3>
+                    <p class="text-zinc-400">Advanced threat assessment and contingency planning for high-value assets.
+                    </p>
+                </div>
+                <div class="bg-zinc-900 p-8 rounded-3xl border border-zinc-800 hover:border-amber-900 transition group">
+                    <div class="text-amber-400 mb-6 text-4xl">📍</div>
+                    <h3 class="text-2xl font-semibold mb-3">Executive Consulting</h3>
+                    <p class="text-zinc-400">Discreet advisory services for complex operational challenges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-zinc-800 py-16">
+        <div class="max-w-7xl mx-auto px-6 text-zinc-500 text-sm">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div>© 2026 Arcanum Logistics. All Rights Reserved.</div>
+                <div class="flex gap-8">
+                    <a href="#" class="hover:text-zinc-300">Privacy</a>
+                    <a href="#" class="hover:text-zinc-300">Compliance</a>
+                    <a href="#" class="hover:text-zinc-300">Careers</a>
+                </div>
+                <div class="text-xs">Confidential • For Authorized Personnel Only</div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

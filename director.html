@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Director • Arcanum Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .binary {
+            font-family: monospace;
+            letter-spacing: 1.5px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-950 text-zinc-200">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-72 bg-black border-r border-zinc-800 p-6 flex flex-col">
+            <div class="flex items-center gap-3 mb-12">
+                <div
+                    class="w-9 h-9 bg-amber-500 rounded-2xl flex items-center justify-center text-zinc-950 font-bold text-2xl">
+                    A</div>
+                <div class="heading-font text-3xl font-bold tracking-tight">ARCANUM</div>
+            </div>
+            <nav class="space-y-1 flex-1">
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 bg-zinc-900 rounded-2xl text-amber-400 font-medium">Command
+                    Center</a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-zinc-900 rounded-2xl transition">Agent
+                    Management</a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 hover:bg-zinc-900 rounded-2xl transition">Blacklist</a>
+                <a href="#"
+                    class="flex items-center gap-3 px-4 py-3 hover:bg-zinc-900 rounded-2xl transition text-amber-400">Comms
+                    Board</a>
+            </nav>
+            <button onclick="logout()"
+                class="mt-auto w-full py-3.5 text-red-400 hover:bg-red-900/20 rounded-2xl transition">TERMINATE
+                SESSION</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto p-10">
+            <h1 class="heading-font text-5xl font-bold mb-1">Director Command Center</h1>
+            <p class="text-emerald-400">Level 10 Clearance • Real-time Comms</p>
+
+            <div class="mt-12">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-semibold">Secure Communication Board</h2>
+                    <span class="text-xs bg-emerald-900 text-emerald-400 px-4 py-2 rounded-full">LIVE • END-TO-END
+                        ENCRYPTED</span>
+                </div>
+
+                <div id="commsBoard" class="space-y-6 max-h-[65vh] overflow-auto pr-4"></div>
+
+                <div class="mt-8 bg-zinc-900 border border-zinc-700 rounded-3xl p-8">
+                    <h3 class="font-medium mb-4">Send New Transmission</h3>
+                    <textarea id="newMessage" rows="3"
+                        class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl p-5 outline-none"
+                        placeholder="Type message..."></textarea>
+                    <button onclick="sendMessage()"
+                        class="mt-4 px-8 py-3 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-semibold rounded-2xl">Encrypt
+                        & Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let messages = JSON.parse(localStorage.getItem('arcanumMessages')) || [];
+
+        function toBinary(text) {
+            return text.split('').map(c => c.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
+        }
+
+        function renderBoard() {
+            const board = document.getElementById('commsBoard');
+            board.innerHTML = '';
+
+            if (messages.length === 0) {
+                board.innerHTML = `<p class="text-zinc-500 text-center py-10">No transmissions yet.</p>`;
+                return;
+            }
+
+            messages.forEach((msg, index) => {
+                const binary = toBinary(msg.text);
+                const isDirector = msg.sender === "Director";
+
+                const div = document.createElement('div');
+                div.className = `bg-zinc-900 border ${isDirector ? 'border-amber-500/40' : 'border-zinc-700'} rounded-3xl p-8 cursor-pointer hover:border-amber-500 transition-all`;
+                div.innerHTML = `
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="${isDirector ? 'text-amber-400 font-medium' : 'text-emerald-400'}">${msg.sender}</span>
+                        <span class="text-xs text-zinc-500">${msg.time}</span>
+                    </div>
+                    <div class="binary text-emerald-300 message-content">${binary}</div>
+                    <div class="hidden plain-text mt-4 text-zinc-300">${msg.text}</div>
+                    ${isDirector ? `<button onclick="deleteMessage(${index}); event.stopImmediatePropagation()" class="mt-4 text-xs text-red-400 hover:text-red-500">DELETE TRANSMISSION</button>` : ''}
+                `;
+
+                div.addEventListener('click', (e) => {
+                    if (!e.target.closest('button')) {
+                        const bin = div.querySelector('.message-content');
+                        const plain = div.querySelector('.plain-text');
+                        bin.classList.toggle('hidden');
+                        plain.classList.toggle('hidden');
+                    }
+                });
+
+                board.appendChild(div);
+            });
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('newMessage');
+            const text = input.value.trim();
+            if (!text) return;
+
+            messages.unshift({
+                text: text,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                sender: "Director"
+            });
+
+            localStorage.setItem('arcanumMessages', JSON.stringify(messages));
+            renderBoard();
+            input.value = '';
+        }
+
+        function deleteMessage(index) {
+            if (confirm("Delete this transmission permanently?")) {
+                messages.splice(index, 1);
+                localStorage.setItem('arcanumMessages', JSON.stringify(messages));
+                renderBoard();
+            }
+        }
+
+        function logout() {
+            if (confirm("Terminate session?")) window.location.href = "login.html";
+        }
+
+        // Real-time updates
+        setInterval(renderBoard, 2000);
+
+        // Initial render
+        renderBoard();
+    </script>
+</body>
+
+</html>
